@@ -1,4 +1,4 @@
-# Copyright (c) 2026 l5yth
+# Copyright (c) 2026-2027 l5yth
 # SPDX-License-Identifier: Apache-2.0
 
 EAPI=8
@@ -25,7 +25,9 @@ BDEPEND="
 
 src_unpack() {
 	git-r3_src_unpack
+	pushd "${S}" > /dev/null || die
 	cargo_live_src_unpack
+	popd > /dev/null || die
 }
 
 src_compile() {
@@ -37,6 +39,6 @@ src_test() {
 }
 
 src_install() {
-	dobin target/release/lsu
+	dobin "$(cargo_target_dir)/lsu"
 	einstalldocs
 }

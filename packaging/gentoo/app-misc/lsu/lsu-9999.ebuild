@@ -1,4 +1,4 @@
-# Copyright (c) 2026 l5yth
+# Copyright (c) 2026-2027 l5yth
 # SPDX-License-Identifier: Apache-2.0
 
 EAPI=8
@@ -39,6 +39,6 @@ src_test() {
 }
 
 src_install() {
-	dobin target/release/lsu
+	dobin "$(cargo_target_dir)/lsu"
 	einstalldocs
 }
